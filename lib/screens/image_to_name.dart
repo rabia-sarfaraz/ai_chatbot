@@ -14,10 +14,10 @@ class _ImageToNameState extends State<ImageToName> {
   File? _image;
   List<String> names = [];
   bool loading = false;
+  final ImagePicker _picker = ImagePicker();
 
   Future<void> pickImage() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
+    final picked = await _picker.pickImage(source: ImageSource.gallery);
     if (picked == null) return;
 
     setState(() {
@@ -48,7 +48,7 @@ class _ImageToNameState extends State<ImageToName> {
             ElevatedButton(
                 onPressed: pickImage, child: const Text("Upload Image")),
             const SizedBox(height: 12),
-            if (_image != null) Image.file(_image!, height: 220),
+            if (_image != null) Image.file(_image!, height: 200),
             const SizedBox(height: 12),
             if (loading) const CircularProgressIndicator(),
             if (!loading && names.isNotEmpty)

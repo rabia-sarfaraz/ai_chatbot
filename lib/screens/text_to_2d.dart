@@ -17,8 +17,8 @@ class _TextTo2DState extends State<TextTo2D> {
   void generate() async {
     final prompt = _controller.text.trim();
     if (prompt.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Please enter some text")));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text("Please enter a prompt")));
       return;
     }
     setState(() {
@@ -44,7 +44,7 @@ class _TextTo2DState extends State<TextTo2D> {
     return Scaffold(
       appBar: AppBar(title: const Text("Text → 2D Image")),
       body: Container(
-        padding: const EdgeInsets.all(18),
+        padding: const EdgeInsets.all(16),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
               colors: [Color(0xFFe0c3fc), Color(0xFF8ec5fc)],
@@ -58,15 +58,23 @@ class _TextTo2DState extends State<TextTo2D> {
               maxLines: 3,
               decoration: const InputDecoration(
                 hintText:
-                    "Describe image (e.g. 'a cat wearing sunglasses on a beach')",
+                    "Describe an image (e.g. 'a red fox in snow, cinematic')",
                 filled: true,
                 fillColor: Colors.white,
               ),
             ),
             const SizedBox(height: 12),
             ElevatedButton(
-                onPressed: generate, child: const Text("Generate Image")),
-            const SizedBox(height: 18),
+              onPressed: loading ? null : generate,
+              child: loading
+                  ? const SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                          color: Colors.white, strokeWidth: 2))
+                  : const Text("Generate Image"),
+            ),
+            const SizedBox(height: 16),
             if (loading) const CircularProgressIndicator(),
             if (!loading && imageUrl.isNotEmpty)
               Expanded(
@@ -75,13 +83,13 @@ class _TextTo2DState extends State<TextTo2D> {
                     imageUrl: imageUrl,
                     placeholder: (context, url) =>
                         const CircularProgressIndicator(),
-                    errorWidget: (context, url, err) => Column(
+                    errorWidget: (context, url, error) => Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(Icons.broken_image,
                             size: 48, color: Colors.red),
                         const SizedBox(height: 8),
-                        Text("Failed to load generated image.\n$url",
+                        const Text("Failed to load generated image",
                             textAlign: TextAlign.center),
                       ],
                     ),
