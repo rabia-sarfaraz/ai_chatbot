@@ -1,0 +1,35 @@
+name: ai_chatbot
+description: "A new Flutter project."
+publish_to: 'none' 
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # iOS style icons
+  cupertino_icons: ^1.0.8
+
+  # ✅ Extra packages for chatbot features
+  lottie: ^3.1.0         # 2D animations
+  flutter_cube: ^0.1.0   # 3D models
+  image_picker: ^1.1.2   # Image picking (camera/gallery)
+  http: ^1.2.2           # API calls (OCR, video, etc.)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # ✅ Assets for animations & 3D models
+  assets:
+    - assets/animations/happy.json
+    - assets/animations/sad.json
+    - assets/models/bird.obj
